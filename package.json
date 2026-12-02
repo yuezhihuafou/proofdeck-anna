@@ -1,0 +1,15 @@
+{
+  "name": "proofdeck-swy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "validate": "anna-app validate --strict",
+    "build": "mkdir -p bundle/vendor && cp node_modules/pptxgenjs/dist/pptxgen.bundle.js node_modules/pptxgenjs/LICENSE bundle/vendor/"
+  },
+  "devDependencies": {
+    "@anna-ai/cli": "0.1.71",
+    "pptxgenjs": "4.0.1"
+  }
+}

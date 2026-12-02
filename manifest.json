@@ -1,0 +1,27 @@
+{
+  "schema": 4,
+  "required_executas": [],
+  "ui": {
+    "bundle": {
+      "format": "static-spa",
+      "entry": "index.html",
+      "external_origins": []
+    },
+    "views": [
+      {
+        "name": "main",
+        "title": "ProofDeck",
+        "default": true,
+        "default_size": {
+          "w": 1100,
+          "h": 740
+        }
+      }
+    ]
+  },
+  "tags": [
+    "ppt",
+    "research",
+    "productivity"
+  ]
+}
