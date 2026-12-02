@@ -10,5 +10,7 @@ Requires Node 22 and uv. Run `npm ci --legacy-peer-deps`, `npm run build`, `npm 
 One AI call for the initial deck, one optional call for a targeted rewrite. No auto retries; CU is shown from Anna metadata. Themes, editing and native PPTX export run locally. Source IDs are range-checked, not semantically verified; humans must review claims. Notes carry full referenced source text. The sample is synthetic and is not evidence of real AI execution.
 
 ## Privacy
+The explicit material-only mode remains usable during provider outages and is labeled non-AI; it groups source notes without inventing claims, consumes no model credits, and preserves original notes for manual refinement. Staging testing on 2026-12-02 connected successfully to the official real-LLM harness, but the hosted default upstream model returned `APP_PROVIDER_ERROR` (404, model unavailable), including with a routing hint. This is not a successful AI-generation test. No external API key or substitute service was used.
+
 The supplied brief is sent to Anna only after an explicit generation/rewrite action. The current deck is saved in the application's own Anna storage. No external LLM or third-party service.
 

@@ -2,6 +2,14 @@ export const themes={ink:{bg:"172E40",fg:"F3F7F7",accent:"7DE0C2",panel:"29485A"
 export const layouts=["cover","argument","evidence","process"];
 const clip=(v,n)=>String(v??"").trim().slice(0,n);
 export function sourcesFrom(text){return String(text).split(/\n/).map(x=>x.trim()).filter(Boolean).slice(0,60);}
+export function materialDeck(topic,audience,count,sources){
+ if(!String(topic).trim()||!sources.length||![5,7,9,12].includes(count))throw Error("请输入主题、材料与有效页数");
+ const slides=[{title:topic,layout:"cover",takeaway:"材料整理稿 · 非 AI 生成",bullets:[],refs:[],notes:"面向："+audience+"。本稿仅按输入材料顺序整理，请人工补充结论。"}];
+ const groups=count-2;
+ for(let i=0;i<groups;i++){const start=Math.floor(i*sources.length/groups),end=Math.floor((i+1)*sources.length/groups),refs=Array.from({length:end-start},(_,j)=>start+j+1);slides.push({title:"材料与依据 · "+(i+1),layout:"evidence",takeaway:refs.length?"原始材料摘要，结论待人工确认":"待补充材料",bullets:refs.slice(0,6).map(r=>clip(sources[r-1],65)),refs,notes:refs.length?"完整来源见引用记录。":"尚无材料，不作事实推断。"})}
+ slides.push({title:"下一步与待确认事项",layout:"process",takeaway:"人工确认结论、证据和行动项",bullets:["核对原始材料","补充缺失的证据","确认结论与后续行动"],refs:[],notes:"此页为通用编辑建议，不代表已验证事实。"});
+ return {title:clip(topic,120),sources,slides:slides.map(s=>normalizeSlide(s,sources.length))};
+}
 export function normalizeSlide(v,sourceCount){
  if(!v||typeof v!=="object")throw Error("无效幻灯片");
  const title=clip(v.title,100);if(!title)throw Error("缺少标题");
